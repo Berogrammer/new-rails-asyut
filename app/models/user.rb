@@ -1,0 +1,11 @@
+class User < ApplicationRecord
+  validates :name, presence: true
+  validates :dob, presence: true
+  validates :phone_number, presence: true
+  validates :address, presence: true
+
+  validates :email,
+            presence: true,
+            uniqueness: true,
+            format: { with: URI::MailTo::EMAIL_REGEXP }
+end
